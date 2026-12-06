@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Surface / Inspect</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="grid-overlay"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"></span> SURFACE <b>/</b> INSPECT</div>
+      <div class="top-meta">
+        <span class="chip">classical CV</span>
+        <span id="model-name" class="muted">loading model…</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro">
+        <p class="kicker">Industrial vision baseline · 64 × 64 inspection</p>
+        <h1>Find the flaw<br /><em>before it ships.</em></h1>
+        <p class="lede">
+          Upload a surface image. The pipeline reads edges, texture and intensity,
+          then separates clean material from scratches and stains — with the evidence
+          grouped by feature family.
+        </p>
+        <div id="metrics" class="metrics"></div>
+        <div class="pipeline-note">
+          <span>01</span> HOG
+          <span>02</span> intensity histogram
+          <span>03</span> texture stats
+          <span>04</span> PCA + classifier
+        </div>
+      </section>
+
+      <section class="panel upload-panel">
+        <div class="panel-head">
+          <h2>Inspection bay</h2>
+          <span class="status"><i></i> ready</span>
+        </div>
+
+        <label id="drop-zone" class="drop-zone" for="file-input">
+          <input id="file-input" type="file" accept="image/*" hidden />
+          <div id="preview-wrap" class="preview-wrap hidden">
+            <img id="preview" alt="Surface preview" />
+            <button id="clear" class="clear" type="button" aria-label="Remove image">×</button>
+          </div>
+          <div id="drop-copy" class="drop-copy">
+            <span class="scan-icon">⌗</span>
+            <strong>Drop a surface image</strong>
+            <span>or click to browse · PNG, JPG, WEBP</span>
+          </div>
+        </label>
+
+        <button id="analyse" class="primary" disabled>Run inspection <span>→</span></button>
+
+        <div class="examples-head">
+          <span class="muted small">Reference samples</span>
+          <span class="muted small">good · scratch · stain</span>
+        </div>
+        <div id="examples" class="examples"></div>
+      </section>
+
+      <section id="result" class="panel result-panel hidden" aria-live="polite">
+        <div class="panel-head">
+          <h2>Verdict</h2>
+          <span id="confidence" class="counter">—</span>
+        </div>
+        <div class="verdict">
+          <div>
+            <p class="kicker">Detected condition</p>
+            <h3 id="defect">—</h3>
+          </div>
+          <div id="defect-code" class="defect-code">—</div>
+        </div>
+        <div id="probabilities" class="probability-list"></div>
+        <div class="groups-head">
+          <h3>Evidence by feature family</h3>
+          <span class="muted small">share of projected class weight</span>
+        </div>
+        <div id="groups" class="groups"></div>
+      </section>
+
+      <aside class="panel context-panel">
+        <p class="kicker">How to read it</p>
+        <p class="muted">
+          Scratches are thin, high-gradient lines. Stains are smooth, low-frequency
+          intensity patches. Clean surfaces carry neither. The model is a benchmark
+          trained on synthetic surfaces.
+        </p>
+        <div class="legend">
+          <span><i class="dot good"></i> good</span>
+          <span><i class="dot scratch"></i> scratch</span>
+          <span><i class="dot stain"></i> stain</span>
+        </div>
+        <a class="docs-link" href="/docs">Open API reference →</a>
+      </aside>
+    </main>
+
+    <footer>
+      <span>SURFACE / INSPECT · computer vision pipeline</span>
+      <span>MIT · synthetic benchmark</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
